@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakıt Maliyeti Hesaplama: Yol Kaç TL Tutar?</title>
+<meta name="description" content="Mesafe, ortalama tüketim ve litre fiyatını yazın, yolculuk maliyetini ve kişi başı payı hesaplayın. Benzin, dizel, LPG.">
+<link rel="canonical" href="https://otoparcasan.github.io/yakit-maliyeti-hesaplama/">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+
+<h1>Yakıt maliyeti hesaplama</h1>
+<form id="form">
+<label>Mesafe (km)<input id="km" inputmode="decimal" required></label>
+<label>100 km tüketimi (litre)<input id="tuketim" inputmode="decimal" required></label>
+<label>Litre fiyatı (TL)<input id="fiyat" inputmode="decimal" required></label>
+<label>Kişi sayısı<input id="kisi" inputmode="numeric" value="1"></label>
+<label class="onay"><input type="checkbox" id="donus"> Gidiş dönüş</label>
+<button>Hesapla</button>
+</form>
+<div id="sonuc" aria-live="polite"></div>
+<p>Benzin, dizel ve LPG için kullanılabilir. Güncel litre fiyatını kendiniz yazın. Şehir içi trafik, hız, yük ve klima tüketimi değiştirir.</p>
+<footer>
+<p>Bu ücretsiz aracı <a href="https://otoparcasan.com/">Otoparçasan</a> hazırladı. Aracınıza uygun parçalar için <a href="https://otoparcasan.com/oto-yedek-parca">oto yedek parça</a> sayfasına bakın. <a href="https://github.com/otoparcasan/yakit-maliyeti-hesaplama">Kaynak kod</a> (MIT).</p>
+<p>Diğer araçlar: <a href="https://otoparcasan.github.io/lastik-ebati-hesaplama/">Lastik ebatı hesaplama</a> · <a href="https://otoparcasan.github.io/ikaz-lambalari/">Gösterge ikaz lambaları</a></p>
+</footer>
+</main>
+<script type="module">
+import { yakit, sayi } from './hesap.js';
+const $ = (id) => document.getElementById(id);
+const s = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const r = yakit({ km: sayi($('km').value), tuketim: sayi($('tuketim').value), fiyat: sayi($('fiyat').value), kisi: sayi($('kisi').value), donus: $('donus').checked });
+  $('sonuc').textContent = r ? `Toplam ${s(r.tutar)} TL, ${s(r.litre)} litre, ${s(r.km)} km. Kişi başı ${s(r.kisiBasi)} TL.` : 'Bütün alanlara sıfırdan büyük bir sayı yazın.';
+});
+</script>
+</body>
+</html>
